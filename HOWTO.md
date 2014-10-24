@@ -1,10 +1,12 @@
 #### Add Android Billing Key
 
-In your project project, create a file called `platform/android/res/values/billing_key.xml`. Set its content as follows:
+Your license key for in-app billing should be added manually to your project. This key is found in `Services and API` in the Google Play Developer Console.
+
+Create a file called `platform/android/res/values/billing_key.xml`. Set its content as follows:
 ```xml
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="billing_key">MIIB...AQAB</string>
 </resources>
 ```
-Replace `MIIB...AQAB` with your android public key (found in `Services and API` in the Google Play Developer Console).
+Replace `MIIB...AQAB` with your own android license key.
