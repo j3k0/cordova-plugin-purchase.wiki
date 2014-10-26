@@ -92,3 +92,5 @@ Purchase types:
 The Google Account on the test device should not be the same as the developer account.
 
 You can test purchase with no charge by adding google test account in your developer console -> 'Settings -> gmail accounts with testing access".
+
+![](http://fovea.cc/files/purchase/android-test-user.png)
