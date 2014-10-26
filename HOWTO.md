@@ -13,7 +13,7 @@ Replace `MIIB...AQAB` with your own android license key.
 
 # Create New Products
 
-# Create your iOS Application
+# Create iOS Applications
 
 <h4>App ID</h4>
 The first step is to create an <b>App ID</b>, if you didn't already did so. Log onto your <a href="http://developer.apple.com/iphone/manage/bundles/index.action" target="_blank">iOS developer account</a>, select the <em>Identifiers</em> options, and click the <em>Plus</em> (+) button. Here I chose <em>cc.fovea.inapptutorial</em> as my Bundle Identifier.
@@ -23,3 +23,15 @@ The first step is to create an <b>App ID</b>, if you didn't already did so. Log 
 Now we'll use this to create a new <b>Application</b> on iTunes Connect.
 <h4>iTunes Application</h4>
 Log onto <a href="https://itunesconnect.apple.com/" target="_blank">iTunes Connect</a>, click “Manage Your Applications”, and then “Add New App”. Enter in an App Name, SKU number, and the Bundle Identifier you just created. Notice you have to fill every single fields, you can just put placeholders for now and change the informations later.
+
+# Create New Products on iOS
+
+You need your application created. See [Create iOS Applications](#create-ios-applications).
+
+Then enter the "Manage In App Purchase" section of iTunes Connect, for this Application.
+
+<a href="http://fovea.cc/blog/wp-content/uploads/2013/06/Screen-Shot-2013-06-07-at-9.47.41-AM.png"><img class="aligncenter size-medium wp-image-48" alt="Manage In App Purchases" src="http://fovea.cc/blog/wp-content/uploads/2013/06/Screen-Shot-2013-06-07-at-9.47.41-AM-300x111.png" width="300" height="111" /></a>
+
+Inside the In-App Purchase Manager, click "Create New", then select the appropriate type of In-App Purchase. "Consumable" and "Non-Consumable" are the most common option. For virtual currencies, you'll select "Consumable". To unlock a feature, you'll pick "Non-Consumable".
+
+Follow the steps, it's pretty straightforward: Name, price, descriptions and so on. The important part for now is the Product ID, you'll need this in your code!
