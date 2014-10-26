@@ -10,3 +10,5 @@ Create a file called `platform/android/res/values/billing_key.xml`. Set its cont
 </resources>
 ```
 Replace `MIIB...AQAB` with your own android license key.
+
+#### Create New Products
