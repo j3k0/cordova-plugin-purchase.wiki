@@ -6,4 +6,4 @@ cordova plugin add https://github.com/j3k0/cordova-plugin-purchase.git
 
 # Setup your Application
 
-https://github.com/j3k0/cordova-plugin-purchase/wiki/HOWTO#setup-your-application
+See [Setup iOS Applications](HOWTO#setup-ios-applications) and [Setup Android Applications](HOWTO#setup-android-applications).
