@@ -15,6 +15,23 @@ Replace `MIIB...AQAB` with your own android license key.
 
 See [Create New Products on iOS](#create-new-products-on-ios) and [Create New Products on Android](#create-new-products-on-android).
 
+# Setup Android Applications
+
+* Create a release apk of your app and sign it.
+* Create a new application in the Developer Console.
+* Upload your apk
+* Enter the app description, logo, etc. then click on save
+* Add in-app purchases items from the Developer Console (activate them but do not publish the app)
+* [Add your billing key](#add-android-billing-key)
+* Wait 6-8 hours
+* Install the signed app on your test device in release mode. The Google Account on the test device should not be the same as the developer account).
+
+# Setup iOS Applications
+
+* [Create an iOS Application](#create-ios-applications)
+* [Create Products on iOS](#create-new-products-on-ios)
+* [Create iOS Sandbox Users](#create-ios-sandbox-users)
+
 # Create iOS Applications
 
 <h4>App ID</h4>
@@ -38,7 +55,7 @@ Inside the In-App Purchase Manager, click "Create New", then select the appropri
 
 Follow the steps, it's pretty straightforward: Name, price, descriptions and so on. The important part is the Product ID, you'll need this in your code!
 
-# Create an iOS Sandbox User
+# Create iOS Sandbox Users
 
 To test your In-App Purchase, you will need a "Sandbox" user account. Enter the "Manage users" section of iTunes connect to create one.
 
