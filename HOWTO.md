@@ -1,3 +1,9 @@
+# Install the Plugin on Cordova
+
+```sh
+cordova plugin add https://github.com/j3k0/cordova-plugin-purchase.git
+```
+
 # Setup your Application
 
 See [Setup iOS Applications](#setup-ios-applications) and [Setup Android Applications](#setup-android-applications).
