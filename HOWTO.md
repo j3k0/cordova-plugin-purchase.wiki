@@ -13,6 +13,8 @@ Replace `MIIB...AQAB` with your own android license key.
 
 # Create New Products
 
+See [Create New Products on iOS](#create-new-products-on-ios) and [Create New Products on Android](#create-new-products-on-android).
+
 # Create iOS Applications
 
 <h4>App ID</h4>
@@ -34,4 +36,7 @@ Then enter the "Manage In App Purchase" section of iTunes Connect, for this Appl
 
 Inside the In-App Purchase Manager, click "Create New", then select the appropriate type of In-App Purchase. "Consumable" and "Non-Consumable" are the most common option. For virtual currencies, you'll select "Consumable". To unlock a feature, you'll pick "Non-Consumable".
 
-Follow the steps, it's pretty straightforward: Name, price, descriptions and so on. The important part for now is the Product ID, you'll need this in your code!
+Follow the steps, it's pretty straightforward: Name, price, descriptions and so on. The important part is the Product ID, you'll need this in your code!
+
+# Create New Products on Android
+
