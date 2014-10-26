@@ -1,36 +1,16 @@
-# Add Android Billing Key
+# Setup your Application
 
-Your license key for in-app billing should be added manually to your project. This key is found in `Services and API` in the Google Play Developer Console.
-
-Create a file called `platform/android/res/values/billing_key.xml`. Set its content as follows:
-```xml
-<?xml version='1.0' encoding='utf-8'?>
-<resources>
-    <string name="billing_key">MIIB...AQAB</string>
-</resources>
-```
-Replace `MIIB...AQAB` with your own android license key.
+See [Setup iOS Applications](#setup-ios-applications) and [Setup Android Applications](#setup-android-applications).
 
 # Create New Products
 
 See [Create New Products on iOS](#create-new-products-on-ios) and [Create New Products on Android](#create-new-products-on-android).
 
-# Setup Android Applications
-
-* Create a release apk of your app and sign it.
-* Create a new application in the Developer Console.
-* Upload your apk
-* Enter the app description, logo, etc. then click on save
-* Add in-app purchases items from the Developer Console (activate them but do not publish the app)
-* [Add your billing key](#add-android-billing-key)
-* Wait 6-8 hours
-* Install the signed app on your test device in release mode. The Google Account on the test device should not be the same as the developer account).
-
 # Setup iOS Applications
 
-* [Create an iOS Application](#create-ios-applications)
-* [Create Products on iOS](#create-new-products-on-ios)
-* [Create iOS Sandbox Users](#create-ios-sandbox-users)
+* [Create an Application](#create-ios-applications)
+* [Create Products](#create-new-products-on-ios)
+* [Create Sandbox Users](#create-ios-sandbox-users)
 
 # Create iOS Applications
 
@@ -57,6 +37,52 @@ Follow the steps, it's pretty straightforward: Name, price, descriptions and so 
 
 # Create iOS Sandbox Users
 
-To test your In-App Purchase, you will need a "Sandbox" user account. Enter the "Manage users" section of iTunes connect to create one.
+To test your In-App Purchase, you will need a "Sandbox" user account. Enter the "Manage users" section of iTunes connect to create one (or more).
+
+# Setup Android Applications
+
+* [Create an Application](#create-android-applications)
+* [Add the Billing (License) Key](#add-android-billing-key)
+* [Create Products](#create-new-products-on-android)
+* Wait 6-8 hours
+* [Test](#test-android-applications)
+
+# Create Android Applications
+
+* Create a release APK of your app and sign it.
+* Create a new application in the Developer Console.
+* Upload your APK.
+* Enter the app description, logo, etc. then click on save.
+
+# Add Android Billing Key
+
+Your license key for in-app billing should be added manually to your project. This key is found in `Services and API` in the Google Play Developer Console.
+
+Create a file called `platform/android/res/values/billing_key.xml`. Set its content as follows:
+```xml
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="billing_key">MIIB...AQAB</string>
+</resources>
+```
+Replace `MIIB...AQAB` with your own android license key.
 
 # Create New Products on Android
+
+ - Add in-app purchases items from the Developer Console
+ - Activate them
+   - No need to publish the app.
+
+Purchase types:
+
+ - for consumable and non consumable, choose "managed".
+ - for paid subscriptions, choose "subscriptions"
+
+# Test Android Applications
+
+* Install the **signed app** on your test device in **release mode**.
+* Read carefully the Google testing guide to learn how to test your app: http://developer.android.com/guide/google/play/billing/billing_testing.html
+
+The Google Account on the test device should not be the same as the developer account.
+
+You can test purchase with no charge by adding google test account in your developer console -> 'Settings -> gmail accounts with testing access".
