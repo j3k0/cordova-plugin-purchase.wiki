@@ -41,9 +41,18 @@ Inside the In-App Purchase Manager, click "Create New", then select the appropri
 
 Follow the steps, it's pretty straightforward: Name, price, descriptions and so on. The important part is the Product ID, you'll need this in your code!
 
+<a name="create-products-ios-important"></a>**Important**: Don't forget to **add a screenshot** and to set the product to **cleared for sale**.
+
 # Create iOS Sandbox Users
 
 To test your In-App Purchase, you will need a "Sandbox" user account. Enter the "Manage users" section of iTunes connect to create one (or more).
+
+# Test iOS Applications
+
+* Configure your products properly (see [here](#create-new-products-on-ios) and [here](#create-products-ios-important))
+* Use a test user (see [here](#create-ios-sandbox-users))
+* From your real device, logout from iTunes (from the device settings).
+* Run your application in debug mode, on an actual device.
 
 # Setup Android Applications
 
