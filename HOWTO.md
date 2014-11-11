@@ -64,6 +64,8 @@ To test your In-App Purchase, you will need a "Sandbox" user account. Enter the 
 
 # Create Android Applications
 
+Recently you can test IAP on PlayStore only if your app is already published. If you don't want to make it available before testing, you can publish it in alpha (recommended) or beta state instead of production.
+
 * Create a release APK of your app and sign it.
 * Create a new application in the Developer Console.
 * Upload your APK.
@@ -103,3 +105,8 @@ The Google Account on the test device should not be the same as the developer ac
 You can test purchase with no charge by adding google test account in your developer console -> 'Settings -> gmail accounts with testing access".
 
 ![](http://fovea.cc/files/purchase/android-test-user.png)
+
+On the `Developer Console`:
+
+* Setup your test users if you don't want to spend real money buying your own app. It's easier to be done with an alpha published app. You add users to a google group then send a link and they sign up on their own.
+* Publish your app and wait until it is available to (test) users. This may take a few hours.
