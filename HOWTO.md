@@ -106,7 +106,6 @@ You can test purchase with no charge by adding google test account in your devel
 
 ![](http://fovea.cc/files/purchase/android-test-user.png)
 
-On the `Developer Console`:
+It's easier to be done with an alpha published app. You add users to a google group then send a link and they sign up on their own.
 
-* Setup your test users if you don't want to spend real money buying your own app. It's easier to be done with an alpha published app. You add users to a google group then send a link and they sign up on their own.
-* Publish your app and wait until it is available to (test) users. This may take a few hours.
+To test locally, install the same **same** release signed app on a device which is logged into play store using a test account. If you use the debug build, you can do some actions, however you will not be able to buy the product.
