@@ -54,6 +54,19 @@ To test your In-App Purchase, you will need a "Sandbox" user account. Enter the 
 * From your real device, logout from iTunes (from the device settings).
 * Run your application in debug mode, on an actual device.
 
+## Note concerning subscriptions
+
+When testing auto-renewable in-app purchase subscriptions in the sandbox environment, the duration times will be compressed to allow for more streamlined testing. Additionally, a sandbox subscription will only auto-renew a maximum of 6 times. After the subscription has auto-renewed 6 times, it will no longer renew in the sandbox. The compressed duration times are as follows:
+```
+   Actual duration      Sandbox duration
+   1 week               3 minutes 
+   1 month              5 minutes
+   2 months             10 minutes 
+   3 months             15 minutes 
+   6 months             30 minutes 
+   1 year               1 hour
+```
+
 # Setup Android Applications
 
 * [Create an Application](#create-android-applications)
