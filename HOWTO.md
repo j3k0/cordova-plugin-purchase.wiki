@@ -47,6 +47,8 @@ Follow the steps, it's pretty straightforward: Name, price, descriptions and so 
 
 To test your In-App Purchase, you will need a "Sandbox" user account. Enter the "Manage users" section of iTunes connect to create one (or more).
 
+Note that if you mistakenly use your test-user-account credentials to log in to a production environment on your test device (instead of in to your test environment), your account credentials become invalid and cannot be used as a test account again. If a test user have mysteriously stopped working, try creating a new Sandbox user.
+
 # Test iOS Applications
 
 * Configure your products properly (see [here](#create-new-products-on-ios) and [here](#create-products-ios-important))
@@ -54,7 +56,7 @@ To test your In-App Purchase, you will need a "Sandbox" user account. Enter the 
 * From your real device, logout from iTunes (from the device settings).
 * Run your application in debug mode, on an actual device.
 
-## Note concerning subscriptions
+## Note concerning iOS subscriptions
 
 When testing auto-renewable in-app purchase subscriptions in the sandbox environment, the duration times will be compressed to allow for more streamlined testing. Additionally, a sandbox subscription will only auto-renew a maximum of 6 times. After the subscription has auto-renewed 6 times, it will no longer renew in the sandbox. The compressed duration times are as follows:
 ```
