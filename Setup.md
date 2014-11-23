@@ -1,7 +1,7 @@
 # Install the plugin
 
 ```sh
-cordova plugin add https://github.com/j3k0/cordova-plugin-purchase.git
+cordova plugin add cc.fovea.cordova.purchase
 ```
 
 # Setup your Application
