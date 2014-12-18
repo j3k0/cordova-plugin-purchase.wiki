@@ -6,10 +6,16 @@ cordova plugin add cc.fovea.cordova.purchase
 
 If you need android support, you'll also have to specify the billing key at this step.
 
+```sh
+cordova plugin add cc.fovea.cordova.purchase --variable BILLING_KEY="MIIB...AQAB"
+```
+
+Check [here](#add-android-billing-key) for details on how to retrieve the billing key (or public key).
 
 # Setup your Application
 
-See [Setup iOS Applications](#setup-ios-applications) and [Setup Android Applications](#setup-android-applications).
+ * [Setup iOS Applications](#setup-ios-applications)
+ * [Setup Android Applications](#setup-android-applications).
 
 # Create New Products
 
@@ -93,14 +99,15 @@ Recently you can test IAP on PlayStore only if your app is already published. If
 
 Your license key for in-app billing should be added manually to your project. This key is found in `Services and API` in the Google Play Developer Console.
 
-Create a file called `platform/android/res/values/billing_key.xml`. Set its content as follows:
-```xml
-<?xml version='1.0' encoding='utf-8'?>
-<resources>
-    <string name="billing_key">MIIB...AQAB</string>
-</resources>
+The license key is set during installation:
+
+```sh
+cordova plugin add cc.fovea.cordova.purchase --variable BILLING_KEY="MIIB...AQAB"
 ```
+
 Replace `MIIB...AQAB` with your own android license key.
+
+To change it, remove the plugin and add it back with the new key.
 
 # Create New Products on Android
 
