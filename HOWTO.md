@@ -4,6 +4,9 @@
 cordova plugin add cc.fovea.cordova.purchase
 ```
 
+If you need android support, you'll also have to specify the billing key at this step.
+
+
 # Setup your Application
 
 See [Setup iOS Applications](#setup-ios-applications) and [Setup Android Applications](#setup-android-applications).
