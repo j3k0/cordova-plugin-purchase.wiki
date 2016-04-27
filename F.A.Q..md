@@ -1,14 +1,24 @@
 ## iOS related
 
-### Products won't load?
+### Products won't load? (Invalid Product ID)
 
- * Do you have a iTunes Paid Apps contract in effect?
- * No pending contracts?
+ * Have you enabled In-App Purchases for your App ID?
+ * Do you have a iTunes Paid Application contract in effect?
+ * Have you checked Cleared for Sale for your product?
+ * Are there any contracts waiting for approval?
  * In-App Purchases have all fields filled (including screenshots)?
  * Did you wait 24 hours?
  * Using a real device (not a simulator)?
- * No errors in your product ID?
+ * Are you using the full product ID in register?
+ * Are there any error in your product ID?
  * Do you wait cordova's "deviceready" event before loading the purchases?
+ * Have you submitted (and optionally rejected) your application binary?
+ * Does your project’s .plist Bundle ID match your App ID?
+ * Have you generated and installed a new provisioning profile for the new App ID?
+ * Have you configured your project to code sign using this new provisioning profile?
+ * Are your bank details active on iTunes Connect?
+ * Have you tried deleting the app from your device and reinstalling?
+ * Is your device jailbroken? If so, you need to revert the jailbreak for IAP to work.
 
 ### I created localized descriptions but it keeps returning the English info.
 
