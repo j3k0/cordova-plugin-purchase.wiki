@@ -117,8 +117,8 @@ To change it, remove the plugin and add it back with the new key.
 
 Purchase types:
 
- - for consumable and non consumable, choose "managed".
- - for paid subscriptions, choose "subscriptions"
+ - for consumable, non consumable and non-renewing subscriptions choose "managed".
+ - for free and paid subscriptions, choose "subscriptions".
 
 # Test Android Applications
 
@@ -134,3 +134,5 @@ You can test purchase with no charge by adding google test account in your devel
 It's easier to be done with an alpha published app. You add users to a google group then send a link and they sign up on their own.
 
 To test locally, install the same **same** release signed app on a device which is logged into play store using a test account. If you use the debug build, you can do some actions, however you will not be able to buy the product.
+
+Sometimes, publishing the app (for a short period) on Google Play proved to be the only way to make testing IAP work.
