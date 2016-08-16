@@ -123,7 +123,7 @@ Purchase types:
 # Test Android Applications
 
 * Install the **signed app** on your test device in **release mode**.
-* Read carefully the Google testing guide to learn how to test your app: http://developer.android.com/guide/google/play/billing/billing_testing.html
+* Read carefully the Google testing guide to learn how to test your app: https://developer.android.com/google/play/billing/billing_testing.html
 
 The Google Account on the test device should not be the same as the developer account.
 
