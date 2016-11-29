@@ -30,3 +30,7 @@ Checklist:
 
  * Are there any missing "Contract for Paid Applications"?
     * You need to have a iOS Paid Apps contract in effect for In App Purchase to work.
+
+### ios login popup shows multiple times
+
+This might not be your issue, but it's worth knowing that it happens in development, if iTunes is logged in non-sandbox mode (which happens when any other app checks something with iTunes). The same behavior can't happen in prod. It's one of StoreKit's SDK rough edges... I'm not 100% sure you're not facing a more complex issue, but I've seen this one happening more often than not.
