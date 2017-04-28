@@ -136,3 +136,12 @@ It's easier to be done with an alpha published app. You add users to a google gr
 To test locally, install the same **same** release signed app on a device which is logged into play store using a test account. If you use the debug build, you can do some actions, however you will not be able to buy the product.
 
 Sometimes, publishing the app (for a short period) on Google Play proved to be the only way to make testing IAP work.
+
+# Debug an Android Release Build
+
+- Upload the build to Alpha/Beta channel of google play
+- Open the cordova project in Android Studio
+- Add the following to your application node in the android manifest : android:debuggable="true"
+- Build a new APK using Android Studio
+- Deploy to your usb device using ADB install command adb -d install /path/to/release.apk
+- It loaded the release app on the physical device and you are still able to inspect the app via chrome.
