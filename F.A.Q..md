@@ -1,3 +1,11 @@
+## General
+
+### What happens when the device is offline?
+
+The library does offer a simple offline-usage logic. What's in place is as follows.
+
+The owned status of a product is kept in localStorage. It is restored at app startup. When contact with the store is made and product details are loaded, owned status is discarded and the product goes back to either approved or valid (i.e. it need verification or gets back to "ready to buy").
+
 ## iOS related
 
 ### Products won't load? (Invalid Product ID)
