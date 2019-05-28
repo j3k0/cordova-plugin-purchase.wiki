@@ -1,4 +1,4 @@
-[Home](Home)
+ * [Wiki Home](Home)
 
 #### iOS and macOS
  * [Setup](Setup-for-iOS-and-macOS)
