@@ -5,5 +5,5 @@
 
 # Troubleshooting
 
- * [Android](Troubleshooting-Android)
- * [iOS and macOS](Troubleshooting-iOS-and-macOS)
+ * [Troubleshooting on Android](Troubleshooting-Android)
+ * [Troubleshooting on iOS and macOS](Troubleshooting-iOS-and-macOS)
