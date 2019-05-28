@@ -1,3 +1,3 @@
 
- * [Setup iOS and macOS Applications](HOWTO#setup-ios-applications)
- * [Setup Android Applications](HOWTO#setup-android-applications).
+ * [Setup iOS and macOS Applications](Setup-for-iOS-and-macOS)
+ * [Setup Android Applications](Setup-for-Android-Google-Play).
