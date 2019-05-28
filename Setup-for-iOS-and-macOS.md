@@ -1,6 +1,6 @@
-Instead of repeating here everything that Apple explains on its own website, I recommend you follow their setup guide first.
+Instead of repeating here everything that Apple explains so well on their own website, I recommend you follow their setup guide:
 
-https://developer.apple.com/support/app-store-connect/
+**https://developer.apple.com/support/app-store-connect/**
 
 The below was written a while ago, when Apple's own documentation was too confusing for the average developer. It's not the case anymore: so again, better follow [Apple's AppStore Connect Documentation](https://developer.apple.com/support/app-store-connect/)
 
