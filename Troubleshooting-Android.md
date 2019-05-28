@@ -1,4 +1,4 @@
-(Work In Progress)
+### Troubleshooting Checklist
 
 Make sure "YES" is the answer to all questions above:
 
