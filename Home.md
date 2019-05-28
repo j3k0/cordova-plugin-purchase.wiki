@@ -1,12 +1,11 @@
-# Setup
+# iOS and macOS
+ * [Setup](Setup-for-iOS-and-macOS)
+ * [Troubleshooting](Troubleshooting-iOS-and-macOS)
 
- * [Setup iOS and macOS Applications](Setup-for-iOS-and-macOS)
- * [Setup Android Applications](Setup-for-Android-Google-Play).
+# Android
+ * [Setup](Setup-for-Android-Google-Play).
+ * [Troubleshooting](Troubleshooting-Android)
 
-# Troubleshooting
-
- * [Troubleshooting on Android](Troubleshooting-Android)
- * [Troubleshooting on iOS and macOS](Troubleshooting-iOS-and-macOS)
 
 # F.A.Q.
 
