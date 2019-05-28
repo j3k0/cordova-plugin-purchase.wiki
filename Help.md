@@ -10,8 +10,6 @@
 
 # F.A.Q.
 
-## General
-
 ### What happens when the device is offline?
 
 The library does offer a simple offline-usage logic. What's in place is as follows.
