@@ -4,7 +4,7 @@
  * [Hosted Content](Apple-Hosted-Content)
 
 # Android
- * [Setup](Setup-for-Android-Google-Play).
+ * [Setup](Setup-for-Android-Google-Play)
  * [Troubleshooting](Troubleshooting-Android)
 
 
