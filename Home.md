@@ -2,6 +2,7 @@
  * [Setup](Setup-for-iOS-and-macOS)
  * [Troubleshooting](Troubleshooting-iOS-and-macOS)
  * [Hosted Content](Apple-Hosted-Content)
+ * [Resources](Apple-IAP-Resources)
 
 # Android
  * [Setup](Setup-for-Android-Google-Play)
