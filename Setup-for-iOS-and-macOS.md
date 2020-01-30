@@ -49,6 +49,7 @@ Note that if you mistakenly use your test-user-account credentials to log in to 
 * Use a test user (see [here](#create-ios-sandbox-users))
 * From your real device, logout from iTunes (from the device settings).
 * Run your application in debug mode, on an actual device.
+* If this is your first in-app purchase setup, you will likely need to fill out the [Tax Forms and Contacts](https://appstoreconnect.apple.com/agreements/#/) in App Store Connect before the plugin will be able to recognize your products as valid.
 
 ## Note concerning iOS subscriptions
 
