@@ -22,7 +22,7 @@ Your license key for in-app billing should be added manually to your project. Th
 The license key is set during installation:
 
 ```sh
-cordova plugin add cc.fovea.cordova.purchase --variable BILLING_KEY="MIIB...AQAB"
+cordova plugin add cordova-plugin-purchase --variable BILLING_KEY="MIIB...AQAB"
 ```
 
 Replace `MIIB...AQAB` with your own android license key.
