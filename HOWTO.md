@@ -1,1 +1,1 @@
-hjh
+More up-to-date information is now available here: [https://purchase.cordova.fovea.cc/](https://purchase.cordova.fovea.cc/)
