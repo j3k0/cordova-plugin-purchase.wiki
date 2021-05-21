@@ -5,6 +5,7 @@
  * Have you checked Cleared for Sale for your product?
  * Are there any contracts waiting for approval?
  * In-App Purchases have all fields filled (including screenshots)?
+ * Did you set a price that is not "USD 0 (Free)"?
  * Did you wait 24 hours?
  * Using a real device (not a simulator)?
  * Are you using the full product ID in register?
