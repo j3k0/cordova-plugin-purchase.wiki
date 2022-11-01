@@ -101,3 +101,11 @@ When placing a purchase, you need to pass to the `store.order()` method the offe
 ```ts
 store.order(product.getOffer("offer-id"));
 ```
+
+## Enumerations
+
+All constants used to be merged in the global `window.store` object. The plugin now organize them as dedicated enumerations (which makes code completion way more helpful).
+
+- Product types, like `store.CONSUMABLE`, are now in `CdvPurchase.ProductType`. For example: `CdvPurchase.ProductType.CONSUMABLE`.
+- Error codes, like `store.ERR_SETUP`, are now in `CdvPurchase.ErrorCode`. For example: `CdvPurchase.ErrorCode.SETUP`.
+- Log levels, lie `store.DEBUG`, are now in `CdvPurchase.LogLevel`. For example: `CdvPurchase.LogLevel.DEBUG`.
