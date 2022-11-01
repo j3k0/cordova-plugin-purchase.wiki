@@ -75,10 +75,42 @@ _Note: this product only has 1 available pricing, `product.pricing` is a shortcu
 
 ## Making a Purchase
 
+The `store.order()` method is used to initiate the purchase flow. You pass it the purchasable product's offer to purchase.
+
 ```ts
-function orderTestConsumable() {
-  const offer = CdvPurchase.store
-  CdvPurchase.store.order();
+function buy() {
+  const product = CdvPurchase.store.get('test-consumable', CdvPurchase.Platform.TEST);
+  CdvPurchase.store.order(product.getOffer());
 }
 ```
 
+We now need to handle the various events happening during the purchase.
+
+## Handling Purchases
+
+A common misconception is that purchase events only happen after `store.order()` has been called. This isn't always the case:
+
+- a purchase can be initiated from the store by redeeming a coupon.
+- a purchase might have been initiated from another device, or another session on the same device, but has been interrupted.
+- a purchase remain pending for a few days:
+  - in some country it's possible to finalize in-app purchases by paying cash in a shop.
+  - with kids protection, a purchase might be waiting for approval from the parents.
+
+As such, it's necessary to be prepared to handle purchase events has soon as the app is launched.
+
+To do this, we'll add a new even handler in our `onDeviceReady` function:
+
+```ts
+function onDeviceReady() {
+  /* ... */
+  CdvPurchase.store.when().approved(onTransactionApproved);
+  CdvPurchase.store.initialize([CdvPurchase.Platform.TEST]);
+}
+
+function onTransactionApproved(transaction) {
+  alert('purchase approved, congrats');
+  transaction.finish();
+}
+```
+
+The `approved` event is triggered when the payment processor has approved the transaction. It's now waiting for an acknowledgement that the (virtual) goods have been delivered. In our case, we just show an alert. After delivery, we should call `transaction.finish()` to finalize the transaction.
