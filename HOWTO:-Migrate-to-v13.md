@@ -83,7 +83,21 @@ Let's see how the information is now represented:
 - `approved`, `finished` - Can be found if there's a transaction in the local receipt: `store.findInLocalReceipts(product).state`
 - `owned` - Check for a verified (or local) receipt containing the product: `store.findInVerifiedReceipts(product)`.
 
-
 ### Offers and Pricing
 
-A product can now have multiple offers, each offer has multiple pricing phases. See [product.offers](../blob/v13/api/classes/CdvPurchase.Product.md#offers).
+A product can now have multiple offers, each offer possibly having multiple pricing phases.
+
+Pricing information is now detailed in an array of `offers` in the product. Each offer can be priced in multiple phases (think: trial, followed by reduced price, followed by final price). So each offer contains a array of [PricingPhase](../blob/v13/api/interfaces/CdvPurchase.PricingPhase.md): `offer.pricingPhases`.
+
+However, as most people like keeping it simple, you probably have a single offer with a single pricing phase for their products. So the plugin provides shortcuts to make the code more bearable:
+
+- `product.pricing` - the sole pricing phase for the offer linked with the product: same as `product.offers[0].pricingPhases[0]`.
+- `product.getOffer()` - the offer linked with the product.
+
+See [product.offers](../blob/v13/api/classes/CdvPurchase.Product.md#offers) and [product.offers](../blob/v13/api/classes/CdvPurchase.Product.md#pricing).
+
+When placing a purchase, you need to pass to the `store.order()` method the offer that you wish to initiate a purchase for. For instance:
+
+```ts
+store.order(product.getOffer("offer-id"));
+```
