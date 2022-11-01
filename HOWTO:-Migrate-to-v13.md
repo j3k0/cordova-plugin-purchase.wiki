@@ -6,7 +6,7 @@ The plugin used to export the `store` object globally, in `window.store`. Some u
 
 If you wish to minimize changes to your code, you can chose to export it globally by doing `window.store = window.CdvPurchase.store`.
 
-## `store.refresh()` is now `store.initialize()` and more
+## store.refresh() is now store.initialize() (and co)
 
 The `store.refresh()` method had 3 different purposes:
 
@@ -20,7 +20,7 @@ The plugin now has one method for each of those purposes:
 2. Use `store.update()` to refresh product prices and status of purchases.
 3. Use `store.restorePurchases()` to restore purchases.
 
-## `store.register()` now requires a `platform` field
+## store.register() now requires a platform field
 
 The plugin can now interacts with multiple payment platforms. As such, it needs to know which platform the registered products are related to.
 
@@ -29,11 +29,11 @@ The plugin can now interacts with multiple payment platforms. As such, it needs 
 
 The value for `platform` has to be one from the enumeration [CdvPurchase.Platform](../blob/v13/api/enums/CdvPurchase.Platform.md).
 
-## Products
+## Products information has been refactored
 
 The products in the plugin used to include a mix of:
 
-- Metadata information from the store.
+- Metadata information from the store (price, description, ...)
 - Purchase information related to the product, as reported by the device.
 - Additional information added by the receipt validation server.
 
