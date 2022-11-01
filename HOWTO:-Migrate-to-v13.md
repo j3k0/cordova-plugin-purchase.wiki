@@ -48,7 +48,7 @@ Those 3 categories have now been split into 3 different classes of objects:
 Let's see how the information is now represented:
 
 | Field | Class | Note |
-|---|---|
+|---|---|---|
 | `.id` | Product | Unchanged: `store.get("pid").id` |
 | `.type` | Product | Unchanged: `store.get("pid").type` |
 | `.title` | Product | Unchanged: `store.get("pid").title` |
