@@ -1,12 +1,12 @@
 Version 13 of the plugin introduces breaking changes. Let see what has changed and how to update an existing code.
 
-# Global `store` object is now `CdvPurchase.store`
+## Global `store` object is now `CdvPurchase.store`
 
 The plugin used to export the `store` object globally, in `window.store`. Some users complained that this interferes with other libraries. The global object is now in [CdvPurchase.store](../blob/v13/api/modules/CdvPurchase.md#store).
 
 If you wish to minimize changes to your code, you can chose to export it globally by doing `window.store = window.CdvPurchase.store`.
 
-# `store.refresh()` is now `store.initialize()` and more
+## `store.refresh()` is now `store.initialize()` and more
 
 The `store.refresh()` method had 3 different purposes:
 
@@ -20,7 +20,7 @@ The plugin now has one method for each of those purposes:
 2. Use `store.update()` to refresh product prices and status of purchases.
 3. Use `store.restorePurchases()` to restore purchases.
 
-# `store.register()` now requires a `platform` field
+## `store.register()` now requires a `platform` field
 
 The plugin can now interacts with multiple payment platforms. As such, it needs to know which platform the registered products are related to.
 
@@ -29,13 +29,56 @@ The plugin can now interacts with multiple payment platforms. As such, it needs 
 
 The value for `platform` has to be one from the enumeration [CdvPurchase.Platform](../blob/v13/api/enums/CdvPurchase.Platform.md).
 
-# Product
+## Products
 
-The products in the plugin used to include a mix of metadata information from the store, purchase information related to the product, additional information added by the receipt validation server.
+The products in the plugin used to include a mix of:
+
+- Metadata information from the store.
+- Purchase information related to the product, as reported by the device.
+- Additional information added by the receipt validation server.
 
 Those 3 categories have now been split into 3 different classes of objects:
 
 - [Product](../blob/v13/api/classes/CdvPurchase.Product.md): only metadata from the store - title, offers, pricing, ...
 - [Receipt](../blob/v13/api/classes/CdvPurchase.Receipt.md): information about the users' purchases, as reported by the device.
-- [VerifiedReceipt](../blob/v13/api/classes/CdvPurchase.Receipt.md): information returned by the receipt validation service.
+- [VerifiedReceipt](../blob/v13/api/classes/CdvPurchase.VerifiedReceipt.md): information returned by the receipt validation service.
 
+### Fields
+
+Let's see how the information is now represented:
+
+| Field | Class | Note |
+|---|---|
+| `.id` | Product | Unchanged: `store.get("pid").id` |
+| `.type` | Product | Unchanged: `store.get("pid").type` |
+| `.title` | Product | Unchanged: `store.get("pid").title` |
+| `.description` | Product | Unchanged: `store.get("pid").description` |
+| `.alias` |  | Removed: This field doesn't exist anymore |
+| `.group` |  | TODO  |
+| `.state` | All | `state` is now a function of what is known about the product. See details below this table. |
+| `.priceMicros` | Product | A product can now have multiple offers, each offer multiple pricing phases. See [product.offers](../blob/v13/api/classes/CdvPurchase.Product.md#offers). This will be the information from the final pricing period. In simple cases, you can use the shortcut: [product.pricing](../blob/v13/api/classes/CdvPurchase.Product.md#pricing) |
+| `.price` | Product | Same as above. |
+| `.currency` | Product | Same as above. |
+| `.billingPeriod*` | Product | Same as above. |
+| `.introPrice*` | Product | Same as above. The intro price will be the first phase for multi-phase pricing. |
+| `.trialPeriod*` | Product | Same as above. |
+| `.countryCode` |   | Removed. |
+| `.loaded` | Product | If the product is listed in the store when `initialize()` is done, then it's loaded and valid. `store.get("pid")` |
+| `.valid` | Product | Same as above |
+| `.canPurchase` | Product | Removed |
+| `.owned` | VerifiedReceipt | Check the verified receipt: `store.findInVerifiedReceipts(product)` |
+| `.deferred` | Receipt | `store.findInLocalReceipts(product).state === TransactionState.PENDING` |
+| `.ineligibleForIntroPrice` | VerifiedReceipt | Check that the receipt doesn't include any transaction for the given product |
+| `.discounts` | Product | Discounts are now listed as additional offers in `product.offers` |
+| `.downloading` |   | Support for downloadable content has been deprecated by Apple and dropped from the plugin |
+| `.downloaded` |   | Same as above |
+| `.additionalData` |  | Passed when placing an order with `store.order` or `store.requestPayment` |
+| `.transaction` | VerifiedReceipt | `store.verifiedReceipts[].nativeTransactions` - Using this directly shouldn't be required. |
+| `.expiryDate` | VerifiedReceipt | It's an info you should get from your server. |
+| `.lastRenewalDate` | VerifiedReceipt | `store.findInVerifiedReceipts(product).lastRenewalDate` |
+
+### Product state
+
+- `valid` or `invalid` - If `store.get("pid")` returns an entry, it means the product is valid.
+- `approved`, `finished` - Can be found if there's a transaction in the local receipt: `store.findInLocalReceipts(product).state`
+- `owned` - Check for a verified (or local) receipt containing the product: `store.findInVerifiedReceipts(product)`.
