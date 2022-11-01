@@ -55,10 +55,10 @@ Let's see how the information is now represented:
 | `.description` | Product | Unchanged: `store.get("pid").description` |
 | `.alias` |  | Removed: This field doesn't exist anymore |
 | `.group` |  | TODO  |
-| `.state` | All | `state` is now a function of what is known about the product. See details below this table. |
-| `.priceMicros` | Product | A product can now have multiple offers, each offer multiple pricing phases. See [product.offers](../blob/v13/api/classes/CdvPurchase.Product.md#offers). This will be the information from the final pricing period. In simple cases, you can use the shortcut: [product.pricing](../blob/v13/api/classes/CdvPurchase.Product.md#pricing) |
-| `.price` | Product | Same as above. |
-| `.currency` | Product | Same as above. |
+| `.state` | All | `state` is now a function of what is known about the product. More details below this table. |
+| `.priceMicros` | Product | See "Offers and Pricing" below this table. `priceMicros` is now in the final pricing period. In simple cases, you can use the shortcut: [product.pricing](../blob/v13/api/classes/CdvPurchase.Product.md#pricing) - `product.pricing.priceMicros` |
+| `.price` | Product | Same as above. Simple case: `product.pricing.price` |
+| `.currency` | Product | Same as above. Simple case: `product.pricing.currency` |
 | `.billingPeriod*` | Product | Same as above. |
 | `.introPrice*` | Product | Same as above. The intro price will be the first phase for multi-phase pricing. |
 | `.trialPeriod*` | Product | Same as above. |
@@ -82,3 +82,8 @@ Let's see how the information is now represented:
 - `valid` or `invalid` - If `store.get("pid")` returns an entry, it means the product is valid.
 - `approved`, `finished` - Can be found if there's a transaction in the local receipt: `store.findInLocalReceipts(product).state`
 - `owned` - Check for a verified (or local) receipt containing the product: `store.findInVerifiedReceipts(product)`.
+
+
+### Offers and Pricing
+
+A product can now have multiple offers, each offer has multiple pricing phases. See [product.offers](../blob/v13/api/classes/CdvPurchase.Product.md#offers).
