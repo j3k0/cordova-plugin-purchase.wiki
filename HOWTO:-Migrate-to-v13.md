@@ -126,7 +126,7 @@ function renderOffers(product) {
 }
 ```
 
-- `CdvPurchase.Utils.formatPricingPhaseEN(pricingPhase)` is an utility function that formats a pricing phase to plain English.
+- `CdvPurchase.Utils.formatBillingCycleEN(pricingPhase)` is an utility function that formats the pricing phase's billing cycle to plain English.
 
 ## store.order() takes an offer
 
