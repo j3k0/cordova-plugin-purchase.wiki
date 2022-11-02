@@ -4,9 +4,9 @@ Version 13 of the plugin introduces breaking changes. Let see what has changed a
 
 The plugin used to export the `store` object globally, in `window.store`. Some users complained that this interferes with other libraries. The global object is now in [CdvPurchase.store](../blob/v13/api/modules/CdvPurchase.md#store).
 
-If you wish to minimize changes to your code, you can chose to export it globally by doing `window.store = window.CdvPurchase.store`.
+If you wish to minimize changes to your code, you can chose to export it globally by doing `window.store = window.CdvPurchase.store`. Typescript will have to add the type definition: `declare interface Window { store: CdvPurchase.Store; }`.
 
-## store.refresh() is now store.initialize() (and co)
+## store.refresh() is now store.initialize() (and co.)
 
 The `store.refresh()` method had 3 different purposes:
 
@@ -16,9 +16,9 @@ The `store.refresh()` method had 3 different purposes:
 
 The plugin now has one method for each of those purposes:
 
-1. Use `store.initialize()` at initialization.
-2. Use `store.update()` to refresh product prices and status of purchases.
-3. Use `store.restorePurchases()` to restore purchases.
+1. use `store.initialize()` at initialization
+2. use `store.update()` to refresh product prices and status of purchases
+3. use `store.restorePurchases()` to restore purchases
 
 ## store.register() now requires a platform field
 
@@ -96,7 +96,41 @@ However, as most people like keeping it simple, you probably have a single offer
 
 See [product.offers](../blob/v13/api/classes/CdvPurchase.Product.md#offers) and [product.offers](../blob/v13/api/classes/CdvPurchase.Product.md#pricing).
 
-When placing a purchase, you need to pass to the `store.order()` method the offer that you wish to initiate a purchase for. For instance:
+An example.
+
+**Before:**
+```ts
+console.log(`title: ${product.title}`);
+if (product.price) {
+  console.log(`price: ${product.price} ${product.currency}`);
+}
+```
+
+**After:**
+```ts
+console.log(`title: ${product.title}`);
+const pricing = product.pricing; // assuming there is a single offer with a single pricing phase
+if (pricing) {
+  console.log(`price: ${pricing.price} ${pricing.currency}`);
+}
+```
+
+In the most complex case, a subscription with **multiple offers** and **multiple pricing phases**:
+```ts
+function renderOffers(product) {
+  product.offers.forEach((offer, index) => {
+    console.log(` - OFFER #${index + 1}: ` + offer.pricingPhases.map(pricing => {
+      return `${pricing.price} (${CdvPurchase.Utils.formatBillingCycleEN(pricing)})`;
+    }).join(' THEN '));
+  });
+}
+```
+
+- `CdvPurchase.Utils.formatPricingPhaseEN(pricingPhase)` is an utility function that formats a pricing phase to plain English.
+
+## store.order() takes an offer
+
+When placing a purchase, you need to specify which of the product's offer you want to purchase. The `store.order()` method now the offer that you wish to initiate a purchase. For example:
 
 ```ts
 store.order(product.getOffer("offer-id"));
