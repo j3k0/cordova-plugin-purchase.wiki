@@ -8,3 +8,6 @@
 #### Android
  * [Setup](Setup-for-Android-Google-Play)
  * [Troubleshooting](Troubleshooting-Android)
+
+#### Beta
+ * [Version 13](Version-13)
