@@ -36,6 +36,7 @@ function onDeviceReady() {
   CdvPurchase.store.register([{
     type: CdvPurchase.ProductType.CONSUMABLE,
     id: 'test-consumable',
+    platform: CdvPurchase.Platform.TEST,
   }]);
   CdvPurchase.store.when().productUpdated(onProductUpdate);
   CdvPurchase.store.initialize([CdvPurchase.Platform.TEST]);
