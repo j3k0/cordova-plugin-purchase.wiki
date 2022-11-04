@@ -8,7 +8,7 @@ Let's continue from were we were in the [First Steps Tutorial](./v13-tutorials:-
 
 The plugin puts all definitions in the `CdvPurchase` namespace, for example:
 
-- `CdvPurchase.store` - the global object to access the features of the plugin.
+- [`CdvPurchase.store`](../blob/v13/api/modules/CdvPurchase.md#store) - the global object to access the features of the plugin.
 - `CdvPurchase.ProductType` - enumeration with the list of product types.
 - etc.
 
