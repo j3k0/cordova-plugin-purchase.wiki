@@ -9,3 +9,4 @@ We're about to release version 13 of the plugin.
 # Reference
 
 - [API Documentation](../blob/v13/api/)
+- [Test Adapter](v13-reference:-Test-Adapter)
