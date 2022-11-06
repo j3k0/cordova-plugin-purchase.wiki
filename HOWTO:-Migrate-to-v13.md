@@ -170,7 +170,9 @@ offer.order();
 
 ## Product ownership
 
-The `product.owned` field and `store.when().owned()` event have been removed.
+At any moment, you can check `product.owned` or `store.owned(productID)` to see if a given product is owned. Notice however that this value will be `false` when the app starts and become `true` only after purchase receipts have been loaded and (optionally) validated.
+
+Since the `store.when().owned()` event have been removed, we'll detail below the different if you want to monitor changed of ownership status.
 
 The recommended approach depends on your use case:
 
