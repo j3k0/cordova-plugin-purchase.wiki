@@ -8,7 +8,7 @@ We're about to release version 13 of the plugin.
 
 # Upgrading
 
-- [HOWTO: Migrate to version 13](./HOWTO:-Migrate-to-v13)
+- [HOWTO: Migrate to version 13 from an older version of the plugin](./HOWTO:-Migrate-to-v13)
 
 # Reference
 
