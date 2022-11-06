@@ -27,7 +27,7 @@ The plugin now has one method for each of those purposes:
 The plugin can now interacts with multiple payment platforms. As such, it needs to know which platform the registered products are related to.
 
 - Before: `store.register([{ id, type }])`
-- After: `[store.register](/j3k0/cordova-plugin-purchase/blob/v13/api/classes/CdvPurchase.Store.md#register)([{id, type, platform }])`
+- After: [`store.register([{id, type, platform }])`](/j3k0/cordova-plugin-purchase/blob/v13/api/classes/CdvPurchase.Store.md#register)
 
 The value for `platform` has to be one from the enumeration [CdvPurchase.Platform](../blob/v13/api/enums/CdvPurchase.Platform.md).
 
