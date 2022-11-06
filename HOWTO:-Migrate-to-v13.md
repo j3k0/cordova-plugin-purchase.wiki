@@ -18,16 +18,16 @@ The `store.refresh()` method had 3 different purposes:
 
 The plugin now has one method for each of those purposes:
 
-1. use `store.initialize()` at initialization
-2. use `store.update()` to refresh product prices and status of purchases
-3. use `store.restorePurchases()` to restore purchases
+1. use [`store.initialize()`](/j3k0/cordova-plugin-purchase/blob/v13/api/classes/CdvPurchase.Store.md#initialize) at initialization
+2. use [`store.update()`](/j3k0/cordova-plugin-purchase/blob/v13/api/classes/CdvPurchase.Store.md#update) to refresh product prices and status of purchases
+3. use [`store.restorePurchases()`](/j3k0/cordova-plugin-purchase/blob/v13/api/classes/CdvPurchase.Store.md#restorePurchases) to restore purchases
 
 ## store.register() now requires a platform field
 
 The plugin can now interacts with multiple payment platforms. As such, it needs to know which platform the registered products are related to.
 
 - Before: `store.register([{ id, type }])`
-- After: `store.register([{id, type, platform }])`
+- After: `[store.register](/j3k0/cordova-plugin-purchase/blob/v13/api/classes/CdvPurchase.Store.md#register)([{id, type, platform }])`
 
 The value for `platform` has to be one from the enumeration [CdvPurchase.Platform](../blob/v13/api/enums/CdvPurchase.Platform.md).
 
