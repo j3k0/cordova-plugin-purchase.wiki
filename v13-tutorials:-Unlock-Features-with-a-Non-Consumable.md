@@ -9,7 +9,7 @@ Let's continue from were we were in the [First Steps Tutorial](./v13-tutorials:-
 The plugin puts all definitions in the `CdvPurchase` namespace, for example:
 
 - [`CdvPurchase.store`](../blob/v13/api/modules/CdvPurchase.md#store) - the global object to access the features of the plugin.
-- `CdvPurchase.ProductType` - enumeration with the list of product types.
+- [`CdvPurchase.ProductType`](../blob/v13/api/enums/CdvPurchase.ProductType.md) - enumeration with the list of product types.
 - etc.
 
 For making the code more readable, let's add shortcuts in the beginning of the `onDeviceReady` function:
@@ -21,9 +21,11 @@ function onDeviceReady() {
 }
 ```
 
+Later, if we want shortcuts to other types from the `CdvPurchase` namespace, we will add them there.
+
 # Initialization
 
-First, we'll register our test non-consumable product by updating the call to `CdvPurchase.store.register()`, also making use of the shortcuts we just defined.
+First, let's register our test non-consumable product by updating the call to `CdvPurchase.store.register()`. Let's also making use of the shortcuts we just defined.
 
 ```ts
 function onDeviceReady() {
