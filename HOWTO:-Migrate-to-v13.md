@@ -168,6 +168,75 @@ As an alternative, you can also call `.order()` on the `Offer` object.
 offer.order();
 ```
 
+## Product ownership
+
+The `product.owned` field and `store.when().owned()` event have been removed.
+
+The recommended approach depends on your use case:
+
+### 1. You have a back-end server with user accounts
+
+In that case, you enable receipt validations and store the ownership status of purchases server side and rely on that. Your server should probably provide the status of ownership of the in-app products you offer. This approach is cross-platform and allows user to switch devices while keeping the benefit of their purchase.
+
+- If using a service like [iaptic (former Fovea.Billing)](https://www.iaptic.com/), this service will send server-to-server notifications from which you can update the status your users' collection of purchases.
+- If you implement your own server-side receipt validation logic, update your users collection from there.
+
+### 2. Using receipt validation with no back-end server
+
+This is when you want to only rely on what the user owns based on the active store account (AppStore, GooglePlay, etc.), provide no user accounts so it doesn't matter if the user only has access to the feature on the device that share the same store account.
+
+In that case the approach is to get the status of purchases when the receipt has been verified by the receipt validator. The plugin offers helpers that make the code quite simple.
+
+**Option 1**, simple case:
+
+```ts
+store.when().verified(receipt => {
+  if (store.owned("my-product")) {
+    console.log("my-product is owned");
+  }
+});
+```
+
+**Option 2**, run through the content of the verified receipt:
+
+```ts
+store.when().verified(receipt => {
+    receipt.collection.forEach(purchase => {
+        if (store.owned(purchase)) {
+            console.log("You own product: " + purchase.id);
+        }
+    });
+});
+```
+
+### 3. Using local receipts
+
+Your not validating receipt, only trusting what's reported by the device. Then the method is pretty similar, only you're gonna rely on the
+
+**Option 1**, simple check:
+
+```ts
+store.when().receiptUpdated(receipt => {
+  if (store.owned("my-product")) {
+    console.log("my-product is owned");
+  }
+});
+```
+
+**Option 2**, run through the list of transaction in the updated receipt:
+
+```ts
+store.when().receiptUpdated(receipt => {
+    receipt.transactions.forEach(transaction => {
+        transaction.products.forEach(product => {
+            if (store.owned(product)) {
+                console.log('You own product: ' + product.id);
+            }
+        });
+    });
+});
+```
+
 ## Enumerations
 
 All constants used to be added to the global `window.store` object. The plugin now organize them as dedicated enumerations (which makes code completion way more helpful).
