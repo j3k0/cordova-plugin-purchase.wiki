@@ -6,6 +6,8 @@ The plugin used to export the `store` object globally, in `window.store`. Some u
 
 If you wish to minimize changes to your code, you can chose to export it globally by doing `window.store = window.CdvPurchase.store`. Typescript will have to add the type definition: `declare interface Window { store: CdvPurchase.Store; }`.
 
+Every time you see `store` mentioned below, this refers to `CdvPurchase.store`.
+
 ## store.refresh() is now store.initialize() (and co.)
 
 The `store.refresh()` method had 3 different purposes:
@@ -43,7 +45,7 @@ Those 3 categories have now been split into 3 different classes of objects:
 - [Receipt](../blob/v13/api/classes/CdvPurchase.Receipt.md): information about the users' purchases, as reported by the device.
 - [VerifiedReceipt](../blob/v13/api/classes/CdvPurchase.VerifiedReceipt.md): information returned by the receipt validation service.
 
-### Fields
+### Product fields
 
 Let's see how the information is now represented:
 
@@ -81,7 +83,7 @@ Let's see how the information is now represented:
 
 - `valid` or `invalid` - If `store.get("pid")` returns an entry, it means the product is valid.
 - `approved`, `finished` - Can be found if there's a transaction in the local receipt: `store.findInLocalReceipts(product).state`
-- `owned` - Check for a verified (or local) receipt containing the product: `store.findInVerifiedReceipts(product)`.
+- `owned` - Used the `product.owned` property.
 
 ### Offers and Pricing
 
@@ -128,18 +130,50 @@ function renderOffers(product) {
 
 - `CdvPurchase.Utils.formatBillingCycleEN(pricingPhase)` is an utility function that formats the pricing phase's billing cycle to plain English.
 
+## Product events
+
+Events used to be triggered for a product, they now apply to either a product, receipt or transaction.
+
+| Event | Class | Note |
+|---|---|---|
+| `approved` | Transaction | Called when the transaction is approved |
+| `verified` | Receipt | Called when a receipt has been verified |
+| `finished` | Transaction | Called when a transaction has been finished |
+| `owned` | _N/A_ | This event isn't triggered any more. You should listen for updates to the receipts. A general-case replacement is to check for ownership in `store.when().verified(receipt)`. See the [Product ownership](#product_ownership) section below. |
+| `updated` | _deprecated_ | Use `store.when().productUpdated()` or `store.when().receiptUpdated()` |
+
+_You'll notice after reading the next section that the required changes will generally be quite minimal._
+
+## Product methods
+
+Let's see where product's methods are now located:
+
+| Method | Class | Note |
+|---|---|---|
+| `.verify()` | Transaction | Code is typically unchanged: `store.when().approved(tr => tr.verify())` |
+| `.finish()` | Transaction or Receipt | Code is typically unchanged: `store.when().verified(receipt => receipt.finish())` |
+
 ## store.order() takes an offer
 
 When placing a purchase, you need to specify which of the product's offer you want to purchase. The `store.order()` method now the offer that you wish to initiate a purchase. For example:
 
 ```ts
-store.order(product.getOffer("offer-id"));
+const offer = product.getOffer("offer-id");
+store.order(offer);
+```
+
+As an alternative, you can also call `.order()` on the `Offer` object.
+
+```ts
+offer.order();
 ```
 
 ## Enumerations
 
-All constants used to be merged in the global `window.store` object. The plugin now organize them as dedicated enumerations (which makes code completion way more helpful).
+All constants used to be added to the global `window.store` object. The plugin now organize them as dedicated enumerations (which makes code completion way more helpful).
 
 - Product types, like `store.CONSUMABLE`, are now in `CdvPurchase.ProductType`. For example: `CdvPurchase.ProductType.CONSUMABLE`.
 - Error codes, like `store.ERR_SETUP`, are now in `CdvPurchase.ErrorCode`. For example: `CdvPurchase.ErrorCode.SETUP`.
 - Log levels, lie `store.DEBUG`, are now in `CdvPurchase.LogLevel`. For example: `CdvPurchase.LogLevel.DEBUG`.
+
+Notice that for backward compatibility, those constants are still merged into the `store` object, however it's recommended you switch to that new notation that is less error prone.
