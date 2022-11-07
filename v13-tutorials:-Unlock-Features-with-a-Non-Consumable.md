@@ -41,7 +41,34 @@ function onDeviceReady() {
 The code to handle the purchase flow remains the same:
 
 ```ts
-TODO
+store.when().approved(transaction => transaction.finish());
+store.get('test-non-consumable').getOffer().order();
 ```
 
 Then we'll update the `onTransactionApproved()` function to 
+
+Full code:
+```ts
+const { store, ProductType, Platform } = CdvPurchase;
+
+store.register([{
+    type: ProductType.NON_CONSUMABLE,
+    id: 'test-non-consumable',
+    platform: Platform.TEST,
+}]);
+
+store.when()
+    .approved(transaction => {
+        unlockFeature();
+        transaction.finish();
+    });
+store.initialize([Platform.TEST]);
+
+function unlockFeature() {
+    alert('full version unlocked');
+}
+
+function buy() {
+    CdvPurchase.store.get('test-non-consumable').getOffer().order();
+}
+```
