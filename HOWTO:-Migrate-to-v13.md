@@ -56,7 +56,7 @@ Let's see how the information is now represented:
 | `.title` | Product | Unchanged: `store.get("pid").title` |
 | `.description` | Product | Unchanged: `store.get("pid").description` |
 | `.alias` |  | Removed: This field doesn't exist anymore |
-| `.group` |  | TODO  |
+| `.group` | Product |  Unchanged: `store.get("pid").group` |
 | `.state` | All | `state` is now a function of what is known about the product. More details below this table. |
 | `.priceMicros` | Product | See "Offers and Pricing" below this table. `priceMicros` is now in the final pricing period. In simple cases, you can use the shortcut: [product.pricing](../blob/v13/api/classes/CdvPurchase.Product.md#pricing) - `product.pricing.priceMicros` |
 | `.price` | Product | Same as above. Simple case: `product.pricing.price` |
@@ -83,7 +83,7 @@ Let's see how the information is now represented:
 
 - `valid` or `invalid` - If `store.get("pid")` returns an entry, it means the product is valid.
 - `approved`, `finished` - Can be found if there's a transaction in the local receipt: `store.findInLocalReceipts(product).state`
-- `owned` - Used the `product.owned` property.
+- `owned` - Use the `product.owned` property or `store.owned("pid")`
 
 ### Offers and Pricing
 
