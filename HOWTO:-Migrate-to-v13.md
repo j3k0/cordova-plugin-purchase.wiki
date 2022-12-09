@@ -213,7 +213,7 @@ store.when().verified(receipt => {
 
 ### 3. Using local receipts
 
-Your not validating receipt, only trusting what's reported by the device. Then the method is pretty similar, only you're gonna rely on the
+Your not validating receipt, only trusting what's reported by the device. Then the method is pretty similar, only you're gonna rely on the local receipt.
 
 **Option 1**, simple check:
 
@@ -238,6 +238,10 @@ store.when().receiptUpdated(receipt => {
     });
 });
 ```
+
+### Active ownership check
+
+You can use `store.owned("id")` to see if a given product is owned. Internally, this will check if you've setup a receipt validator to decide to use either the content of local or verified receipts.
 
 ## Enumerations
 
