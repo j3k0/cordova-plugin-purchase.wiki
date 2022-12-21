@@ -9,5 +9,5 @@
  * [Setup](Setup-for-Android-Google-Play)
  * [Troubleshooting](Troubleshooting-Android)
 
-#### Beta
+#### Releases
  * [Version 13](Version-13)
