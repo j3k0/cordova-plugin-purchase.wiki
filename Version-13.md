@@ -1,4 +1,4 @@
-We're about to release version 13 of the plugin.
+Documentation for version 13 of the plugin.
 
 # Getting started:
 
