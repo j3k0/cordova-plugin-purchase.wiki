@@ -2,7 +2,7 @@ We're about to release version 13 of the plugin.
 
 # Getting started:
 
-- [README.md](../blob/v13/README.md) in branch v13
+- [README.md](../blob/master/README.md)
 - [TUTORIAL 1 - First Steps](./v13-tutorials:-First-Steps-with-the-Test-Adapter)
 - [TUTORIAL 2 - Unlock features with a non-consumable product](./v13-tutorials:-Unlock-Features-with-a-Non-Consumable)
 
@@ -12,5 +12,5 @@ We're about to release version 13 of the plugin.
 
 # Reference
 
-- [API Documentation](../blob/v13/api/)
+- [API Documentation](../blob/master/api/)
 - [Test Adapter](./v13-reference:-Test-Adapter)
