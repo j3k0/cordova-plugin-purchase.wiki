@@ -1,6 +1,6 @@
 Version 13 of the plugin introduces breaking changes. Let see what has changed and how to update an existing code.
 
-**Ionic / Capacitor** users should also notice that "awesome-cordova-plugins" wasn't updated with the new API. However you can use the plugin directly.
+**Ionic / Capacitor** users should also notice that "awesome-cordova-plugins" wasn't updated with the new API. However you can use this cordova plugin directly, without the wrapper.
 
 ## Global `store` object is now `CdvPurchase.store`
 
