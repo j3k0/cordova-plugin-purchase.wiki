@@ -1,5 +1,7 @@
 Version 13 of the plugin introduces breaking changes. Let see what has changed and how to update an existing code.
 
+**Ionic / Capacitor** users should also notice that "awesome-cordova-plugins" wasn't updated with the new API. However you can use the plugin directly.
+
 ## Global `store` object is now `CdvPurchase.store`
 
 The plugin used to export the `store` object globally, in `window.store`. Some users complained that this interferes with other libraries. The global object is now in [CdvPurchase.store](../blob/v13/api/modules/CdvPurchase.md#store).
