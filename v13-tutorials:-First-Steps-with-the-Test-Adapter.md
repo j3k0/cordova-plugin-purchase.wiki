@@ -91,7 +91,7 @@ We now need to handle the various events happening during the purchase.
 
 ## Handling Purchases
 
-A common misconception is that purchase events only happen after `store.order()` has been called. This isn't always the case:
+A common misconception is that purchase events only happen after `.order()` has been called. This isn't always the case:
 
 - a purchase can be initiated from the store by redeeming a coupon.
 - a purchase might have been initiated from another device, or another session on the same device, but has been interrupted.
