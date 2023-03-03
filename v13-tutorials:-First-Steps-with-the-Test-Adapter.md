@@ -76,24 +76,13 @@ _Note: this product only has 1 available pricing, `product.pricing` is a shortcu
 
 ## Making a Purchase
 
-The `store.order()` method is used to initiate the purchase flow. You pass it the purchasable product's offer to purchase.
+The `Offer.order()` method is used to initiate the purchase flow.
 
 ```ts
 function buy() {
   const product = CdvPurchase.store.get('test-consumable', CdvPurchase.Platform.TEST);
   const offer = product.getOffer();
-  if(offer)
-    CdvPurchase.store.order(offer);
-}
-```
-
-or directly from the order 
-
-```ts
-function buy() {
-  const product = CdvPurchase.store.get('test-consumable', CdvPurchase.Platform.TEST);
-  const offer = product.getOffer();
-  if(offer)
+  if (offer)
     offer.order();
 }
 ```
