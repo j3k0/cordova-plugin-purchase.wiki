@@ -82,8 +82,8 @@ The `store.order()` method is used to initiate the purchase flow. You pass it th
 function buy() {
   const product = CdvPurchase.store.get('test-consumable', CdvPurchase.Platform.TEST);
   const offer = product.getOffer();
-if(offer)
-  CdvPurchase.store.order(offer);
+  if(offer)
+    CdvPurchase.store.order(offer);
 }
 ```
 
@@ -93,8 +93,8 @@ or directly from the order
 function buy() {
   const product = CdvPurchase.store.get('test-consumable', CdvPurchase.Platform.TEST);
   const offer = product.getOffer();
-if(offer)
-  offer.order();
+  if(offer)
+    offer.order();
 }
 ```
 
