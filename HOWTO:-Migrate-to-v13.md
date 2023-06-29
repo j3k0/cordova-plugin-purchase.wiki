@@ -69,7 +69,7 @@ Let's see how the information is now represented:
 | `.countryCode` |   | Removed. |
 | `.loaded` | Product | If the product is listed in the store when `initialize()` is done, then it's loaded and valid. `store.get("pid")` |
 | `.valid` | Product | Same as above |
-| `.canPurchase` | Product | Removed |
+| `.canPurchase` | Product | Same as before |
 | `.owned` | VerifiedReceipt | Check the verified receipt: `store.findInVerifiedReceipts(product)` |
 | `.deferred` | Receipt | `store.findInLocalReceipts(product).state === TransactionState.PENDING` |
 | `.ineligibleForIntroPrice` | VerifiedReceipt | Check that the receipt doesn't include any transaction for the given product |
