@@ -2,7 +2,7 @@ _Note: For this tutorial, use the plugin at version 13 or later._
 
 The plugin offers a unified interface to different payment platforms. It does so using [Adapters](../blob/v13/api/interfaces/CdvPurchase.Adapter.md) who implements a common interface to the underlying platform.
 
-One of the adapter is a mock implementation used for testing: the [Test Adapter](../blob/v13/api/classes/CdvPurchase.Test.Adapter.md) which isn't linked with any platform, it provides a way to quickly test your code with getting into platform specific settings.
+One of the adapter is a mock implementation used for testing: the [Test Adapter](../blob/v13/api/classes/CdvPurchase.Test.Adapter.md) which isn't linked with any platform, it provides a way to quickly test your code without getting into platform specific settings.
 
 Let's create a small demo app using this adapter.
 
