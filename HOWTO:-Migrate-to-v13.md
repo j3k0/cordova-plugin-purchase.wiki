@@ -267,3 +267,23 @@ All constants used to be added to the global `window.store` object. The plugin n
 - Log levels, like `store.DEBUG`, are now in `CdvPurchase.LogLevel`. For example: `CdvPurchase.LogLevel.DEBUG`.
 
 Notice that for backward compatibility, those constants are still merged into the `store` object, however it's recommended you switch to that new notation that is less error prone.
+
+## Detecting failed purchases
+
+To check for failed purchases, store.when("product").error() does not have a replacement in v13: you should now check for an error returned by the `store.order()` promise ([API Doc](https://github.com/j3k0/cordova-plugin-purchase/blob/master/api/classes/CdvPurchase.Store.md#order)).
+
+```ts
+store.order(...)
+.then(error => {
+  if (error) {
+    if (error.code === CdvPurchase.ErrorCode.PAYMENT_CANCELLED) {
+      // Purchase flow has been cancelled by user
+    }
+    else {
+      // Other type of error, check error.code and error.message
+    }
+  }
+});
+```
+
+More info: [CdvPurchase.ErrorCode](https://github.com/j3k0/cordova-plugin-purchase/blob/master/api/enums/CdvPurchase.ErrorCode.md)
