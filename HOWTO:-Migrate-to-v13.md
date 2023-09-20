@@ -58,6 +58,8 @@ store.when() will trigger events that are now specific to either products, trans
 
 There is no more filter argument to `store.when()`, just implement your own filter in the event handler if necessary.
 
+More info: [CdvPurchase.Store.when](https://github.com/j3k0/cordova-plugin-purchase/blob/master/api/classes/CdvPurchase.Store.md#when).
+
 ### Product fields
 
 Let's see how the information is now represented:
