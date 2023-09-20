@@ -47,6 +47,17 @@ Those 3 categories have now been split into 3 different classes of objects:
 - [Receipt](../blob/v13/api/classes/CdvPurchase.Receipt.md): information about the users' purchases, as reported by the device.
 - [VerifiedReceipt](../blob/v13/api/classes/CdvPurchase.VerifiedReceipt.md): information returned by the receipt validation service.
 
+## store.when("some_filter") is now store.when()
+
+store.when() will trigger events that are now specific to either products, transactions or receipts.
+
+- `store.when().productUpdated(product => {})`
+- `store.when().approved(transaction => {})`
+- `store.when().receiptUpdated(localReceipt => {})`
+- `store.when().verified(verifiedReceipt => {})`
+
+There is no more filter argument to `store.when()`, just implement your own filter in the event handler if necessary.
+
 ### Product fields
 
 Let's see how the information is now represented:
