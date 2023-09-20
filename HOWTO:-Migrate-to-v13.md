@@ -287,3 +287,7 @@ store.order(...)
 ```
 
 More info: [CdvPurchase.ErrorCode](https://github.com/j3k0/cordova-plugin-purchase/blob/master/api/enums/CdvPurchase.ErrorCode.md)
+
+## Detecting valid products
+
+`store.when("product").valid(...)` was used to report when a product is valid. In the new version, only valid products are included in `store.products`, thus `store.when().productUpdated()` will only be called for valid products, so you can use it as a replacement.
