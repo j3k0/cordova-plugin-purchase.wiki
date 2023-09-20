@@ -70,7 +70,7 @@ Let's see how the information is now represented:
 | `.loaded` | Product | If the product is listed in the store when `initialize()` is done, then it's loaded and valid. `store.get("pid")` |
 | `.valid` | Product | Same as above |
 | `.canPurchase` | Product | Same as before |
-| `.owned` | VerifiedReceipt | Check the verified receipt: `store.findInVerifiedReceipts(product)` |
+| `.owned` | Product | Same as before |
 | `.deferred` | Receipt | `store.findInLocalReceipts(product).state === TransactionState.PENDING` |
 | `.ineligibleForIntroPrice` | VerifiedReceipt | Check that the receipt doesn't include any transaction for the given product |
 | `.discounts` | Product | Discounts are now listed as additional offers in `product.offers` |
@@ -215,12 +215,12 @@ store.when().verified(receipt => {
 
 ### 3. Using local receipts
 
-Your not validating receipt, only trusting what's reported by the device. Then the method is pretty similar, only you're gonna rely on the local receipt.
+You are not validating receipt, only trusting what's reported by the device. Then the method is pretty similar, only you're gonna rely on the local receipt.
 
 **Option 1**, simple check:
 
 ```ts
-store.when().receiptUpdated(receipt => {
+store.when().receiptUpdated(localReceipt => {
   if (store.owned("my-product")) {
     console.log("my-product is owned");
   }
@@ -230,8 +230,8 @@ store.when().receiptUpdated(receipt => {
 **Option 2**, run through the list of transaction in the updated receipt:
 
 ```ts
-store.when().receiptUpdated(receipt => {
-    receipt.transactions.forEach(transaction => {
+store.when().receiptUpdated(localReceipt => {
+    localReceipt.transactions.forEach(transaction => {
         transaction.products.forEach(product => {
             if (store.owned(product)) {
                 console.log('You own product: ' + product.id);
