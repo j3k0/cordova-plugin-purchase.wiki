@@ -58,6 +58,8 @@ store.when() will trigger events that are now specific to either products, trans
 
 There is no more filter argument to `store.when()`, just implement your own filter in the event handler if necessary.
 
+⚠️ **iOS:** You now must filter based on your own product ids, because the `.when()` handler triggers on every app start and gets passed the application's own bundle ID as a transaction. See [#1398](https://github.com/j3k0/cordova-plugin-purchase/issues/1398) and [#1428](https://github.com/j3k0/cordova-plugin-purchase/issues/1428).
+
 More info: [CdvPurchase.Store.when](https://github.com/j3k0/cordova-plugin-purchase/blob/master/api/classes/CdvPurchase.Store.md#when).
 
 ### Product fields
