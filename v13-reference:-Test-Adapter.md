@@ -8,10 +8,16 @@ It also process (fake) payment requests, using `store.requestPayment()`.
 
 # Using the Test Adapter
 
-At initialization, add [Platform.TEST]()
+* At initialization, add [Platform.TEST]()
+* At registration, register one of the test products.
+* Use the test products as a regular product.
 
-# See also
+# Next
 
+Those tutorials make use of the test adapter:
 * [Tutorial: First Steps](https://github.com/j3k0/cordova-plugin-purchase/wiki/v13-tutorials:-First-Steps-with-the-Test-Adapter)
 * [Tutorial: Non-Consumable](https://github.com/j3k0/cordova-plugin-purchase/wiki/v13-tutorials:-Unlock-Features-with-a-Non-Consumable)
-* API Documentation: [List of test products](../blob/v13/api/modules/CdvPurchase.Test.md#test_products)
+
+API documentation:
+* [Test Adapter](../blob/v13/api/classes/CdvPurchase.Test.Adapter.md)
+* [List of test products](../blob/v13/api/modules/CdvPurchase.Test.md#test_products)
