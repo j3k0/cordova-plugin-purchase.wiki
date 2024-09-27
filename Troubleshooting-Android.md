@@ -9,3 +9,7 @@ Make sure "YES" is the answer to all questions above:
  * Are you testing on a non-rooted device?
  * If you're testing an Alpha build. Did you opted into testing with the test account?
    * Simply adding the account email to your "Settings > Account > Testers" isn't sufficient. The Opt-in URL under the Alpha config, you gotta copy and paste that into a browser in which you're logged into that google account (or phone).
+
+### Potential issues
+
+  * [Mishandling Dynamic Pricing Structures](https://github.com/j3k0/cordova-plugin-purchase/wiki/Handling-Dynamic-Pricing-Structures-in-Google-Play-Subscriptions)
