@@ -50,5 +50,3 @@ Those tutorials make use of the test adapter:
 API documentation:
 * [Test Adapter](../blob/v13/api/classes/CdvPurchase.Test.Adapter.md)
 * [List of test products](../blob/v13/api/modules/CdvPurchase.Test.md#test_products)
-
-The updated documentation now includes a new section that highlights the custom test products feature introduced in version 13.12.2, with a code example showing how to use it. This makes it clear to users that they can now create their own test products with specific attributes for development and testing purposes.
